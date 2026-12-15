@@ -39,7 +39,7 @@ cd ~/claude-demo
 claude-tulane
 ```
 
-The first time, if Claude asks whether to use the API key it found, choose **Yes**. You may need the arrow keys, because "No" can be selected first. If it asks whether you trust the folder, choose **Yes**.
+The first time, if Claude asks whether you trust the folder, choose **Yes**. If it asks whether to use the API key it found, use the up arrow to choose **Yes**, because "No" is selected first.
 
 Now follow [Try it](../README.md#try-it) in the main guide. To have Claude search PubMed or download World Bank data, see the [MCP guide](../mcp/README.md).
 
@@ -66,6 +66,8 @@ Using TulaneAI does not by itself approve a dataset for AI use. Before you start
 
 If you are unsure, ask the AI Center first.
 
+Then describe your data and preferences in a [CLAUDE.md file](../README.md#give-claude-standing-instructions), which Claude reads each time you start it in that folder.
+
 ## Problems
 
 **Change your key.** Run the setup command again and answer `n` when it offers the saved key.
@@ -74,7 +76,7 @@ If you are unsure, ask the AI Center first.
 
 **`claude-tulane` is not found.** Open a new terminal window. If that does not help, run the setup command again.
 
-**Claude asks you to log in.** Press Ctrl+C twice, and make sure you typed `claude-tulane`. If you did, you may have answered "No" to using the API key. Run `claude-tulane` again, type `/config`, and turn on the setting for using a custom API key.
+**Claude asks you to log in.** Press Ctrl+C twice, and make sure you typed `claude-tulane`. If you did, run the setup command again.
 
 **Windows blocks the setup command.** Your computer may have rules set by Tulane IT. Contact the AI Center.
 
@@ -86,7 +88,7 @@ You can read the scripts first: [setup.sh](setup.sh) for Mac and Linux, [setup.p
 
 1. Check your key with TulaneAI and save it in the Mac Keychain, the Linux keyring, or a file encrypted by Windows.
 2. Install Claude Code, if you do not have it.
-3. Add the `claude-tulane` command in the `.local/bin` folder in your home folder, and add that folder to your PATH.
+3. Add the `claude-tulane` command in the `.local/bin` folder in your home folder, and add that folder to your PATH. Each time you run it, it marks your TulaneAI key as approved in Claude Code's settings and starts Claude in the mode that asks before running code or changing files.
 4. Install Python and data analysis packages in `.claude-tulane` in your home folder, separate from any Python you already have.
 5. Download this tutorial to `claude-demo` in your home folder, unless that folder exists.
 
