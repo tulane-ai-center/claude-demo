@@ -8,3 +8,7 @@
 - `local-setup/` guide for running Claude Code on a Mac, Windows, or Linux computer through the NebulaOne gateway, with the key kept in the system's encrypted storage.
 - `tulaneai-keys.md`, steps for creating an API key at tulaneai.tulane.edu. Both setup guides link to it.
 - `mcp/` guide for connecting Claude Code to the PubMed and World Bank MCP servers, with an example for each. Requests to these servers do not pass through the TulaneAI gateway.
+- Setup scripts for Mac and Linux (`local-setup/setup.sh`) and Windows (`local-setup/setup.ps1`). One command checks and stores the key, installs Claude Code and Python, and downloads the tutorial.
+
+### Changed
+- The local command is now `claude-tulane` instead of `claude-nebula`. It is a standalone program rather than a shell function, and plain `claude` is left unchanged.

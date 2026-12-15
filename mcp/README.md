@@ -29,7 +29,7 @@ claude mcp add --scope user --transport http worldbank https://maimcpext.worldba
 
 Each should report that it added a server. `--scope user` makes the server available in all your folders.
 
-Use plain `claude` for these commands, even if you installed `claude-nebula`. They only change settings and do not contact an AI model.
+Use plain `claude` for these commands, even if you installed `claude-tulane`. They only change settings and do not contact an AI model.
 
 ## 3. Restart Claude
 
@@ -44,7 +44,7 @@ claude
 On your own computer:
 
 ```
-claude-nebula
+claude-tulane
 ```
 
 To return to your last conversation instead of starting a new one, add `--continue` to the command.
