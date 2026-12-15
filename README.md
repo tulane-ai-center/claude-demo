@@ -2,11 +2,21 @@
 
 A hands-on exercise from the Tulane AI for Research Bootcamp. You will ask Claude Code questions about a small dataset in plain English, and it will write and run the analysis code. Everything runs in your web browser, so there is nothing to install.
 
-To install Claude Code on your own computer instead, see [local-setup](local-setup/README.md).
-
 You need a GitHub account ([sign up free](https://github.com/signup)) and a TulaneAI API key. **[Get your key first](tulaneai-keys.md)**, then come back here.
 
-> **Use only the sample data here.** Files in this workspace are stored on GitHub's servers. Do not upload student records, health information, unpublished research data, or anything else that is not already public.
+> **Use only the sample data here.** Files in this workspace are stored on GitHub's servers. Do not upload student records, health information, unpublished research data, or anything else that is not already public. We are using GitHub Codespaces during the bootcamp for ease of configuration; for long term use, you'd want to follow the [local-setup](local-setup/README.md).
+
+## What's in this repo
+
+| Guide | What it covers |
+|---|---|
+| [Get your TulaneAI API key](tulaneai-keys.md) | Create the key that Claude Code needs. Start here. |
+| [Set up in your browser](#set-up) | Open the ready-made workspace in GitHub Codespaces |
+| [Try it](#try-it) | Analyze a sample dataset with Claude |
+| [Connect PubMed and World Bank](mcp/README.md) | Let Claude search biomedical papers and download country data |
+| [Set up on your own computer](local-setup/README.md) | Install Claude Code on Mac, Windows, or Linux for long-term use |
+| [Sample data](sample_data/README.md) | Column descriptions for the made-up faculty survey |
+| [Problems](#problems) | Fixes for common setup errors |
 
 ## Set up
 
@@ -18,6 +28,10 @@ You need a GitHub account ([sign up free](https://github.com/signup)) and a Tula
    - If it asks for a color theme, press Enter.
    - If it asks whether to use the API key it found, choose **Yes**. You may need the arrow keys, because "No" can be selected first.
    - If it asks whether you trust this folder, choose **Yes**.
+6. You can confirm that this version of claude is talking to TulaneAI
+   - type `/config` and press Enter
+   - navigate to `Status` at the top
+   - you should see `Anthropic base URL` has a value like `https...azure-api.net/anthropic`
 
 Never paste your key into a file or into the conversation with Claude.
 
