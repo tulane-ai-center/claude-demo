@@ -2,7 +2,9 @@
 
 A hands-on exercise from the Tulane AI for Research Bootcamp. You will ask Claude Code questions about a small dataset in plain English, and it will write and run the analysis code. Everything runs in your web browser, so there is nothing to install.
 
-You need a GitHub account ([sign up free](https://github.com/signup)) and the NebulaOne API key you received from the Tulane AI Center. To request a key, email `tulaneai@tulane.edu`.
+To install Claude Code on your own computer instead, see [local-setup](local-setup/README.md).
+
+You need a GitHub account ([sign up free](https://github.com/signup)) and a TulaneAI API key. **[Get your key first](tulaneai-keys.md)**, then come back here.
 
 > **Use only the sample data here.** Files in this workspace are stored on GitHub's servers. Do not upload student records, health information, unpublished research data, or anything else that is not already public.
 
@@ -65,7 +67,7 @@ Claude can make mistakes while sounding confident. Check the code and numbers be
 3. Under repository access, select `tulane-ai-center/claude-demo`, then save.
 4. Stop your workspace as described above, and open it again.
 
-**Claude reports an authentication or 401 error, or your first request hangs for several minutes.** The key is probably incomplete or mistyped. Update it on the same settings page, then stop and reopen the workspace.
+**Claude reports an authentication or 401 error, or your first request hangs for several minutes.** The key is probably incomplete or mistyped, or its access profile is not `claude-haiku-5-5` (see [Get your key](tulaneai-keys.md)). Update it on the same settings page, then stop and reopen the workspace.
 
 **You answered "No" to using the API key.** Type `/config` inside Claude Code and turn on the setting for using a custom API key.
 

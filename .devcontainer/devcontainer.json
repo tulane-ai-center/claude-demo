@@ -15,7 +15,8 @@
   },
   "secrets": {
     "ANTHROPIC_API_KEY": {
-      "description": "Paste the NebulaOne API key you received from the Tulane AI Center."
+      "description": "Paste your TulaneAI API key (access profile claude-haiku-5-5).",
+      "documentationUrl": "https://github.com/tulane-ai-center/claude-demo/blob/main/tulaneai-keys.md"
     }
   },
   "customizations": {
