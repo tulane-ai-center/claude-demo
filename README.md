@@ -18,6 +18,7 @@ You need a GitHub account ([sign up free](https://github.com/signup)) and a Tula
 | [Set up on your own computer](local-setup/README.md) | Install Claude Code on Mac, Windows, or Linux for long-term use |
 | [Sample data](sample_data/README.md) | Column descriptions for the made-up faculty survey |
 | [Problems](#problems) | Fixes for common setup errors |
+| [Change your key or model](#change-your-key-or-model-on-your-own-computer) | Switch `claude-tulane` to a new key or a different model on your own computer |
 
 ## Set up
 
@@ -110,3 +111,45 @@ Claude usually follows these instructions but can miss one, so still check its w
 **`claude-tulane` is "not found."** Setup may still be running. Wait a minute, open a new terminal from the menu (**Terminal > New Terminal**), and try again. If you created your workspace before this command was added, type `claude` instead. In this workspace, both use TulaneAI.
 
 For anything else, ask a bootcamp instructor or email `tulaneai@tulane.edu`.
+
+## Change your key or model on your own computer
+
+These steps are for `claude-tulane` installed with the [local setup guide](local-setup/README.md), not for GitHub Codespaces.
+
+**To change the TulaneAI API key.** Run the setup command again. Answer `n` when it offers the saved key, then paste the new one.
+
+Mac or Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.sh | bash
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.ps1 | iex
+```
+
+**To change the model.** Each TulaneAI key works only with the model in its access profile, so a new model needs a new key.
+
+1. [Create another key](tulaneai-keys.md), choosing the access profile for the model you want.
+2. Run the command for your computer. Replace `NEW-MODEL-NAME` with the model name exactly as the access profile shows it, such as `claude-haiku-5-5`.
+
+   Mac or Linux:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.sh | sed 's/claude-haiku-5-5/NEW-MODEL-NAME/g' | bash
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   (irm https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.ps1).Replace("claude-haiku-5-5", "NEW-MODEL-NAME") | iex
+   ```
+
+3. Answer `n` when it offers the saved key, then paste the new one. Setup tests the key with the new model before saving it.
+4. If `claude-tulane` is open, type `/exit` and start it again.
+
+To check the change, type `/status` in `claude-tulane`. It shows the model and the TulaneAI address. Do not switch with `/model`, because that keeps the old key.
+
+Setup saves one key at a time. Keep your other keys in a password manager so you can switch back. To return to Haiku, use the first command in this section with your Haiku key.
