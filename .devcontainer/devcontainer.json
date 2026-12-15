@@ -5,7 +5,7 @@
     "ghcr.io/devcontainers/features/node:1": {},
     "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   },
-  "postCreateCommand": "sudo install -m 755 .devcontainer/claude-tulane /usr/local/bin/claude-tulane && pip install --user pandas scipy matplotlib openpyxl",
+  "postCreateCommand": "sudo install -m 755 .devcontainer/claude-tulane /usr/local/bin/claude-tulane && sudo install -D -m 644 .devcontainer/approve_key.py /usr/local/share/claude-tulane/approve_key.py && pip install --user pandas scipy matplotlib openpyxl",
   "containerEnv": {
     "ANTHROPIC_BASE_URL": "https://apim-n1ai-use-c0e703de6.azure-api.net/anthropic",
     "ANTHROPIC_MODEL": "claude-haiku-5-5",

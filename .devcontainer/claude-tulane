@@ -1,4 +1,8 @@
 #!/bin/sh
-# This workspace is already connected to TulaneAI (see devcontainer.json), so
-# claude-tulane just runs claude. It matches the command used on local computers.
-exec claude "$@"
+# This workspace is already connected to TulaneAI (see devcontainer.json).
+# claude-tulane approves the key, then runs claude in the mode that asks before acting.
+python /usr/local/share/claude-tulane/approve_key.py
+case "${1:--}" in
+  -*) exec claude --permission-mode manual "$@" ;;
+  *) exec claude "$@" ;;
+esac

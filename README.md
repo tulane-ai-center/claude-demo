@@ -13,6 +13,7 @@ You need a GitHub account ([sign up free](https://github.com/signup)) and a Tula
 | [Get your TulaneAI API key](tulaneai-keys.md) | Create the key that Claude Code needs. Start here. |
 | [Set up in your browser](#set-up) | Open the ready-made workspace in GitHub Codespaces |
 | [Try it](#try-it) | Analyze a sample dataset with Claude |
+| [Give Claude standing instructions](#give-claude-standing-instructions) | Use a `CLAUDE.md` file to describe your data and preferences |
 | [Connect PubMed and World Bank](mcp/README.md) | Let Claude search biomedical papers and download country data |
 | [Set up on your own computer](local-setup/README.md) | Install Claude Code on Mac, Windows, or Linux for long-term use |
 | [Sample data](sample_data/README.md) | Column descriptions for the made-up faculty survey |
@@ -26,7 +27,6 @@ You need a GitHub account ([sign up free](https://github.com/signup)) and a Tula
 4. Click in the terminal, type `claude-tulane`, and press Enter.
 5. Claude Code asks a few questions the first time:
    - If it asks for a color theme, press Enter.
-   - If it asks whether to use the API key it found, choose **Yes**. You may need the arrow keys, because "No" can be selected first.
    - If it asks whether you trust this folder, choose **Yes**.
 6. You can confirm that this version of claude is talking to TulaneAI
    - type `/config` and press Enter
@@ -69,6 +69,24 @@ Claude can make mistakes while sounding confident. Check the code and numbers be
 
 To have Claude search PubMed or download World Bank data, follow the [MCP guide](mcp/README.md).
 
+## Give Claude standing instructions
+
+`CLAUDE.md` is a plain text file of instructions for Claude. Claude reads it at the start of every conversation in that folder, so you do not have to repeat yourself. [This repo's CLAUDE.md](CLAUDE.md) tells Claude to explain things in plain language, show its code, and never invent data.
+
+In your own projects, use it for things Claude cannot work out from the files:
+
+- **Your data:** what one row represents, what the columns mean, and codes such as 999 for "no answer"
+- **Your question:** what you are studying, and which claims the data cannot support
+- **Your rules:** for example, "Ask me before dropping any rows"
+
+Claude can write the first draft. In your project folder, ask:
+
+> Help me write a CLAUDE.md for this project. Ask me about my data, my research question, and how I want you to work, one question at a time. Then save the file.
+
+Read the draft and correct it. To use it, type `/exit` and start Claude again. Keep it short, and leave out passwords, API keys, and confidential details, because its contents are sent to the AI model each time.
+
+Claude usually follows these instructions but can miss one, so still check its work.
+
 ## When you finish
 
 - **Leave Claude:** type `/exit`.
@@ -87,7 +105,7 @@ To have Claude search PubMed or download World Bank data, follow the [MCP guide]
 
 **Claude reports an authentication or 401 error, or your first request hangs for several minutes.** The key is probably incomplete or mistyped, or its access profile is not `claude-haiku-5-5` (see [Get your key](tulaneai-keys.md)). Update it on the same settings page, then stop and reopen the workspace.
 
-**You answered "No" to using the API key.** Type `/config` inside Claude Code and turn on the setting for using a custom API key.
+**Claude asks whether to use the API key it found, or says "Not logged in."** Use the up arrow to choose **Yes**, because "No" is selected first. If you already answered "No," type `/exit` and start it again with `claude-tulane`, which approves your key for you.
 
 **`claude-tulane` is "not found."** Setup may still be running. Wait a minute, open a new terminal from the menu (**Terminal > New Terminal**), and try again. If you created your workspace before this command was added, type `claude` instead. In this workspace, both use TulaneAI.
 
