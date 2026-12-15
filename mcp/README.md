@@ -9,37 +9,43 @@ An **MCP server** gives Claude a way to look things up in an outside source. Thi
 
 Both are free and need no account or extra key. The steps are the same in the browser workspace and on your own computer. Set up Claude Code first, using the [browser guide](../README.md) or the [local guide](../local-setup/README.md).
 
-## 1. Leave Claude
+## 1. Ask Claude to install them
 
-Type these commands in the regular terminal, not in a conversation with Claude. If Claude is running, type `/exit` first.
+Start `claude-tulane` and paste this request:
 
-## 2. Install the servers
+> Install these two MCP servers for me at user scope, using `claude-tulane mcp add` with HTTP transport: pubmed at https://pubmed.mcp.claude.com/mcp and worldbank at https://maimcpext.worldbank.org/ext/data360/mcp. Then tell me how to restart.
 
-**PubMed**
+Claude asks permission before it runs each command. Check that the web addresses match the ones above, then approve. "User scope" makes the servers available in all your folders.
+
+When you add other servers, give Claude the exact address from the provider's own website. A server can see whatever Claude sends to it, so do not let Claude guess which one to use.
+
+<details>
+<summary>Prefer to type the commands yourself?</summary>
+
+Type `/exit` to leave Claude, then run these in the regular terminal:
 
 ```
 claude-tulane mcp add --scope user --transport http pubmed https://pubmed.mcp.claude.com/mcp
-```
-
-**World Bank**
-
-```
 claude-tulane mcp add --scope user --transport http worldbank https://maimcpext.worldbank.org/ext/data360/mcp
 ```
 
-Each should report that it added a server. `--scope user` makes the server available in all your folders.
+Each should report that it added a server.
 
-## 3. Restart Claude
+</details>
 
-> **Claude will not see the new servers until you restart it.** It loads them when it starts. If Claude was open in any window while you installed them, type `/exit` there and start it again.
+## 2. Restart Claude
+
+> **Claude will not see the new servers until you restart it.** It loads them when it starts, and it cannot restart itself. If Claude is open in other windows, restart it there too.
+
+Type `/exit`, then run:
 
 ```
-claude-tulane
+claude-tulane --continue
 ```
 
-To return to your last conversation instead of starting a new one, add `--continue` to the command.
+`--continue` returns you to your last conversation. Leave it off to start a new one.
 
-## 4. Check the connection
+## 3. Check the connection
 
 Inside Claude, type:
 
@@ -95,13 +101,13 @@ Other MCP servers exist, and some can read or change your files and accounts. In
 
 **Claude says it cannot access PubMed or the World Bank.** Type `/exit`, restart Claude, and check `/mcp` again. If the servers are connected, name the one you want in your request, as in "Use PubMed to...".
 
-**A server is missing from `/mcp`.** Type `/exit` and run `claude-tulane mcp list`. If the server is not there, repeat step 2 and restart.
+**A server is missing from `/mcp`.** Type `/exit` and run `claude-tulane mcp list`. If the server is not there, repeat step 1 and restart.
 
 **A server is listed but failed to connect.** It may be temporarily down, or your network may block it. Try again in a few minutes.
 
-**It says the server already exists.** It is already installed. Continue to step 3.
+**It says the server already exists.** It is already installed. Continue to step 2.
 
-**The servers disappeared from your browser workspace.** This happens if the workspace is rebuilt or you create a new one. Repeat steps 2 and 3.
+**The servers disappeared from your browser workspace.** This happens if the workspace is rebuilt or you create a new one. Repeat steps 1 and 2.
 
 **To remove them,** run these in the regular terminal:
 

@@ -14,6 +14,7 @@
 - README section on connecting the Claude desktop app to TulaneAI through its third-party inference settings. The gateway accepts only the `x-api-key` scheme there, and the model must be entered by hand.
 
 ### Changed
+- The MCP guide now has participants ask Claude to install the PubMed and World Bank servers. The typed commands remain as a backup.
 - The local command is now `claude-tulane` instead of `claude-nebula`. It is a standalone program rather than a shell function, and plain `claude` is left unchanged.
 - `claude-tulane` also works in Codespaces, where it runs the already configured `claude`. The guides now use one command everywhere. Existing codespaces need a rebuild to get it.
 - `claude-tulane` now starts Claude Code in `manual` permission mode, so it asks before acting. Claude Code's own default is auto mode, which approves lower-risk actions itself.
