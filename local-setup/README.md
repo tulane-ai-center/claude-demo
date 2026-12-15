@@ -52,6 +52,8 @@ Now follow [Try it](../README.md#try-it) in the main guide. To have Claude searc
 
 Use `claude-tulane` for Tulane work. Setup does not change how plain `claude` works. Buttons in the VS Code extension and the Claude desktop app do not use `claude-tulane`, so start it from a terminal.
 
+The browser workspace is different: both commands use TulaneAI there.
+
 ## Using your own data
 
 In the terminal, go to the folder with your files (`cd`, a space, then drag the folder onto the window) and run `claude-tulane`. Claude can read the files there, and what it reads is sent through TulaneAI to the AI model.

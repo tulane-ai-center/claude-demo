@@ -12,3 +12,4 @@
 
 ### Changed
 - The local command is now `claude-tulane` instead of `claude-nebula`. It is a standalone program rather than a shell function, and plain `claude` is left unchanged.
+- `claude-tulane` also works in Codespaces, where it runs the already configured `claude`. The guides now use one command everywhere. Existing codespaces need a rebuild to get it.

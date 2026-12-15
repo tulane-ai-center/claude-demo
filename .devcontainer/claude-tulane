@@ -1,0 +1,4 @@
+#!/bin/sh
+# This workspace is already connected to TulaneAI (see devcontainer.json), so
+# claude-tulane just runs claude. It matches the command used on local computers.
+exec claude "$@"

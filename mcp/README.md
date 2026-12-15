@@ -18,30 +18,20 @@ Type these commands in the regular terminal, not in a conversation with Claude. 
 **PubMed**
 
 ```
-claude mcp add --scope user --transport http pubmed https://pubmed.mcp.claude.com/mcp
+claude-tulane mcp add --scope user --transport http pubmed https://pubmed.mcp.claude.com/mcp
 ```
 
 **World Bank**
 
 ```
-claude mcp add --scope user --transport http worldbank https://maimcpext.worldbank.org/ext/data360/mcp
+claude-tulane mcp add --scope user --transport http worldbank https://maimcpext.worldbank.org/ext/data360/mcp
 ```
 
 Each should report that it added a server. `--scope user` makes the server available in all your folders.
 
-Use plain `claude` for these commands, even if you installed `claude-tulane`. They only change settings and do not contact an AI model.
-
 ## 3. Restart Claude
 
 > **Claude will not see the new servers until you restart it.** It loads them when it starts. If Claude was open in any window while you installed them, type `/exit` there and start it again.
-
-In the browser workspace:
-
-```
-claude
-```
-
-On your own computer:
 
 ```
 claude-tulane
@@ -105,7 +95,7 @@ Other MCP servers exist, and some can read or change your files and accounts. In
 
 **Claude says it cannot access PubMed or the World Bank.** Type `/exit`, restart Claude, and check `/mcp` again. If the servers are connected, name the one you want in your request, as in "Use PubMed to...".
 
-**A server is missing from `/mcp`.** Type `/exit` and run `claude mcp list`. If the server is not there, repeat step 2 and restart.
+**A server is missing from `/mcp`.** Type `/exit` and run `claude-tulane mcp list`. If the server is not there, repeat step 2 and restart.
 
 **A server is listed but failed to connect.** It may be temporarily down, or your network may block it. Try again in a few minutes.
 
@@ -116,8 +106,8 @@ Other MCP servers exist, and some can read or change your files and accounts. In
 **To remove them,** run these in the regular terminal:
 
 ```
-claude mcp remove --scope user pubmed
-claude mcp remove --scope user worldbank
+claude-tulane mcp remove --scope user pubmed
+claude-tulane mcp remove --scope user worldbank
 ```
 
 For anything else, email `tulaneai@tulane.edu`.

@@ -23,7 +23,7 @@ You need a GitHub account ([sign up free](https://github.com/signup)) and a Tula
 1. **[Open the workspace setup page](https://codespaces.new/tulane-ai-center/claude-demo)** and sign in to GitHub if asked.
 2. Find the box labeled **ANTHROPIC_API_KEY** near the bottom and paste in your key. GitHub stores it encrypted in your own account. If there is no box, see [Problems](#problems).
 3. Click **Create codespace**. The first start takes a few minutes. When it finishes, you will see a file list on the left and a terminal (a panel for typing commands) at the bottom.
-4. Click in the terminal, type `claude`, and press Enter.
+4. Click in the terminal, type `claude-tulane`, and press Enter.
 5. Claude Code asks a few questions the first time:
    - If it asks for a color theme, press Enter.
    - If it asks whether to use the API key it found, choose **Yes**. You may need the arrow keys, because "No" can be selected first.
@@ -89,6 +89,6 @@ To have Claude search PubMed or download World Bank data, follow the [MCP guide]
 
 **You answered "No" to using the API key.** Type `/config` inside Claude Code and turn on the setting for using a custom API key.
 
-**`claude` is "not found."** Setup may still be running. Wait a minute, open a new terminal from the menu (**Terminal > New Terminal**), and try again.
+**`claude-tulane` is "not found."** Setup may still be running. Wait a minute, open a new terminal from the menu (**Terminal > New Terminal**), and try again. If you created your workspace before this command was added, type `claude` instead. In this workspace, both use TulaneAI.
 
 For anything else, ask a bootcamp instructor or email `tulaneai@tulane.edu`.
