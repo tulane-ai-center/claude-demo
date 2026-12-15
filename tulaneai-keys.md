@@ -22,7 +22,7 @@ Each key works only with the model in its access profile. The guides here are se
 
 ## Keep your key private
 
-Anyone who has your key can use AI models through your account. Do not email it, post it, save it in a project file, or paste it into a conversation with Claude. The setup guides show where to store it. If someone else may have seen it, email `tulaneai@tulane.edu`.
+Anyone who has your key can use AI models through your account. Do not email it, post it, save it in a project file, or paste it into a conversation with Claude. The setup guides show where to store it. If someone else may have seen it, delete the API Project from TulaneAI.
 
 ## Next step
 
