@@ -1,0 +1,61 @@
+respondent_id,department,discipline_area,academic_rank,years_experience,uses_ai_tools,hours_per_week_research,grant_funded,publications_last_3yrs,satisfaction_score
+R001,Chemistry,STEM,Assistant Professor,3,Yes,25.6,Yes,9,4
+R002,Chemistry,STEM,Assistant Professor,5,Yes,18.3,No,6,4
+R003,Public Health,Social Science,Assistant Professor,1,Yes,18.4,No,6,5
+R004,Sociology,Social Science,Full Professor,13,No,24.9,No,5,3
+R005,History,Humanities,Assistant Professor,6,Yes,25.7,No,6,5
+R006,Chemistry,STEM,Assistant Professor,4,Yes,18.1,Yes,7,5
+R007,Chemistry,STEM,Associate Professor,14,Yes,15.1,No,8,4
+R008,Sociology,Social Science,Full Professor,13,No,18.7,No,8,4
+R009,Public Health,Social Science,Full Professor,32,No,27.4,Yes,2,4
+R010,History,Humanities,Assistant Professor,5,Yes,25.4,Yes,7,4
+R011,Chemistry,STEM,Full Professor,32,Yes,16.2,Yes,5,3
+R012,Economics,Social Science,Full Professor,33,No,18.8,No,4,3
+R013,Economics,Social Science,Associate Professor,6,No,21.5,Yes,6,5
+R014,Economics,Social Science,Full Professor,16,Yes,13.7,Yes,9,3
+R015,Biology,STEM,Associate Professor,6,No,28.8,Yes,3,5
+R016,Chemistry,STEM,Assistant Professor,4,No,25.7,Yes,4,4
+R017,Economics,Social Science,Associate Professor,12,No,22.3,No,0,2
+R018,Sociology,Social Science,Associate Professor,13,Yes,23.4,Yes,8,4
+R019,Public Health,Social Science,Assistant Professor,1,Yes,23.4,No,5,4
+R020,History,Humanities,Assistant Professor,5,No,27.7,No,4,4
+R021,Psychology,Social Science,Assistant Professor,4,Yes,14.9,Yes,3,4
+R022,Chemistry,STEM,Assistant Professor,2,Yes,10.1,Yes,4,4
+R023,Chemistry,STEM,Associate Professor,7,No,21.2,Yes,6,3
+R024,Psychology,Social Science,Associate Professor,12,Yes,15.3,Yes,1,5
+R025,English,Humanities,Assistant Professor,6,No,24.4,No,5,2
+R026,Sociology,Social Science,Assistant Professor,5,No,19.0,No,6,4
+R027,Physics,STEM,Assistant Professor,1,Yes,21.9,No,7,3
+R028,Public Health,Social Science,Associate Professor,10,No,18.4,No,3,4
+R029,Economics,Social Science,Associate Professor,6,No,19.9,No,3,3
+R030,Sociology,Social Science,Full Professor,21,Yes,18.9,No,4,3
+R031,History,Humanities,Assistant Professor,5,Yes,21.8,No,4,4
+R032,Economics,Social Science,Associate Professor,11,No,19.1,No,2,3
+R033,Biology,STEM,Assistant Professor,4,Yes,19.9,Yes,5,4
+R034,Psychology,Social Science,Associate Professor,7,No,15.7,No,5,2
+R035,Physics,STEM,Associate Professor,10,No,24.8,No,2,4
+R036,Chemistry,STEM,Assistant Professor,5,No,25.7,No,6,4
+R037,Physics,STEM,Full Professor,35,No,23.0,No,4,3
+R038,Physics,STEM,Full Professor,13,No,18.2,Yes,7,2
+R039,Economics,Social Science,Full Professor,12,No,18.8,Yes,4,4
+R040,History,Humanities,Assistant Professor,5,Yes,14.4,No,7,5
+R041,Economics,Social Science,Assistant Professor,5,No,19.3,No,6,3
+R042,Economics,Social Science,Assistant Professor,4,No,26.3,No,3,2
+R043,Computer Science,STEM,Assistant Professor,1,Yes,23.6,Yes,5,4
+R044,Psychology,Social Science,Associate Professor,8,Yes,23.8,No,3,2
+R045,Public Health,Social Science,Associate Professor,14,Yes,21.2,No,8,3
+R046,Computer Science,STEM,Associate Professor,8,Yes,23.9,Yes,6,3
+R047,Computer Science,STEM,Associate Professor,9,Yes,19.2,No,10,5
+R048,Public Health,Social Science,Assistant Professor,6,Yes,21.3,Yes,3,2
+R049,Chemistry,STEM,Full Professor,34,No,25.6,No,6,2
+R050,History,Humanities,Full Professor,26,No,24.4,No,0,3
+R051,History,Humanities,Associate Professor,13,Yes,19.1,No,8,3
+R052,Economics,Social Science,Associate Professor,10,Yes,18.1,No,4,4
+R053,Computer Science,STEM,Assistant Professor,2,Yes,16.3,Yes,9,4
+R054,Public Health,Social Science,Full Professor,27,Yes,14.7,No,5,2
+R055,Psychology,Social Science,Associate Professor,14,No,18.0,No,4,2
+R056,Psychology,Social Science,Associate Professor,8,No,26.8,No,1,3
+R057,Chemistry,STEM,Associate Professor,13,Yes,16.5,Yes,8,4
+R058,Psychology,Social Science,Assistant Professor,1,No,17.1,Yes,5,3
+R059,Chemistry,STEM,Full Professor,12,No,22.3,Yes,6,4
+R060,Public Health,Social Science,Full Professor,23,Yes,24.3,No,5,3

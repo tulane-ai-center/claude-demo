@@ -1,0 +1,74 @@
+# Claude Code for data analysis
+
+A hands-on exercise from the Tulane AI for Research Bootcamp. You will ask Claude Code questions about a small dataset in plain English, and it will write and run the analysis code. Everything runs in your web browser, so there is nothing to install.
+
+You need a GitHub account ([sign up free](https://github.com/signup)) and the NebulaOne API key you received from the Tulane AI Center. To request a key, email `tulaneai@tulane.edu`.
+
+> **Use only the sample data here.** Files in this workspace are stored on GitHub's servers. Do not upload student records, health information, unpublished research data, or anything else that is not already public.
+
+## Set up
+
+1. **[Open the workspace setup page](https://codespaces.new/tulane-ai-center/ai-research-bootcamp-codespace)** and sign in to GitHub if asked.
+2. Find the box labeled **ANTHROPIC_API_KEY** near the bottom and paste in your key. GitHub stores it encrypted in your own account. If there is no box, see [Problems](#problems).
+3. Click **Create codespace**. The first start takes a few minutes. When it finishes, you will see a file list on the left and a terminal (a panel for typing commands) at the bottom.
+4. Click in the terminal, type `claude`, and press Enter.
+5. Claude Code asks a few questions the first time:
+   - If it asks for a color theme, press Enter.
+   - If it asks whether to use the API key it found, choose **Yes**. You may need the arrow keys, because "No" can be selected first.
+   - If it asks whether you trust this folder, choose **Yes**.
+
+Never paste your key into a file or into the conversation with Claude.
+
+## Try it
+
+`sample_data/faculty_research_survey.csv` has made-up survey answers from 60 imaginary faculty members. Its columns are described in [sample_data/README.md](sample_data/README.md).
+
+Type these requests one at a time. Claude asks permission before it runs code or changes a file. Read what it plans to do, then approve it.
+
+**Look at the data**
+
+> Look at sample_data/faculty_research_survey.csv. What columns does it have, how many rows are there, and is any data missing?
+
+**Summarize it**
+
+> Give me summary statistics for hours_per_week_research and satisfaction_score, split by whether the person uses AI tools.
+
+**Make a chart**
+
+> Make a bar chart comparing average satisfaction_score for AI tool users and non-users, with error bars. Save it as a PNG.
+
+Click the new PNG in the file list to see it. If something is unclear, tell Claude what to change.
+
+**Test a question**
+
+> Is the difference in hours_per_week_research between AI tool users and non-users statistically significant? Explain which test you chose and check its assumptions.
+
+**Check the answer**
+
+> Show me the code you ran. What could make this result misleading?
+
+Claude can make mistakes while sounding confident. Check the code and numbers before relying on them.
+
+## When you finish
+
+- **Leave Claude:** type `/exit`.
+- **Keep a file:** right-click it in the file list and choose **Download**.
+- **Stop the workspace:** go to [github.com/codespaces](https://github.com/codespaces), click **...** next to it, and choose **Stop codespace**. GitHub gives personal accounts a monthly allowance of free hours, and a stopped workspace does not use them.
+- **Come back later:** open it from that same page. GitHub eventually deletes workspaces that go unused, so download anything you want to keep.
+
+## Problems
+
+**There was no box for the key, or Claude asks you to log in.** Do not log in with a personal Claude account. Instead:
+
+1. Go to [github.com/settings/codespaces](https://github.com/settings/codespaces) and click **New secret**.
+2. Name it `ANTHROPIC_API_KEY` and paste your key as the value.
+3. Under repository access, select `tulane-ai-center/ai-research-bootcamp-codespace`, then save.
+4. Stop your workspace as described above, and open it again.
+
+**Claude reports an authentication or 401 error.** The key is probably incomplete or mistyped. Update it on the same settings page, then stop and reopen the workspace.
+
+**You answered "No" to using the API key.** Type `/config` inside Claude Code and turn on the setting for using a custom API key.
+
+**`claude` is "not found."** Setup may still be running. Wait a minute, open a new terminal from the menu (**Terminal > New Terminal**), and try again.
+
+For anything else, ask a bootcamp instructor or email `tulaneai@tulane.edu`.

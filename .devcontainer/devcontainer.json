@@ -1,0 +1,24 @@
+{
+  "name": "AI for Research Bootcamp",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  "postCreateCommand": "pip install --user pandas scipy matplotlib openpyxl",
+  "containerEnv": {
+    "ANTHROPIC_BASE_URL": "https://apim-n1ai-use-c0e703de6.azure-api.net/anthropic",
+    "ANTHROPIC_MODEL": "claude-haiku-5-5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-haiku-5-5",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-haiku-5-5"
+  },
+  "secrets": {
+    "ANTHROPIC_API_KEY": {
+      "description": "Paste the NebulaOne API key you received from the Tulane AI Center."
+    }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}
