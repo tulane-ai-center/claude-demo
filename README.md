@@ -19,6 +19,7 @@ You need a GitHub account ([sign up free](https://github.com/signup)) and a Tula
 | [Sample data](sample_data/README.md) | Column descriptions for the made-up faculty survey |
 | [Problems](#problems) | Fixes for common setup errors |
 | [Change your key or model](#change-your-key-or-model-on-your-own-computer) | Switch `claude-tulane` to a new key or a different model on your own computer |
+| [Use the Claude desktop app](#use-the-claude-desktop-app-with-tulaneai) | Connect the Claude app on your computer to TulaneAI |
 
 ## Set up
 
@@ -153,3 +154,28 @@ irm https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-se
 To check the change, type `/status` in `claude-tulane`. It shows the model and the TulaneAI address. Do not switch with `/model`, because that keeps the old key.
 
 Setup saves one key at a time. Keep your other keys in a password manager so you can switch back. To return to Haiku, use the first command in this section with your Haiku key.
+
+## Use the Claude desktop app with TulaneAI
+
+The Claude desktop app can also use your TulaneAI key. Its settings are separate from `claude-tulane`, so you can use either one or both. You need the [Claude desktop app](https://claude.com/download) and a [TulaneAI key](tulaneai-keys.md).
+
+1. Open the app. You do not need to sign in. In the menu bar (on Windows, the **☰** menu at the top left), choose **Help > Troubleshooting > Enable Developer Mode**.
+2. Choose **Developer > Configure Third-Party Inference…**.
+3. Under **Connection**, enter these settings:
+
+   | Field | Value |
+   |---|---|
+   | Inference provider | **Gateway** |
+   | Credential kind | **Static API key** |
+   | Gateway base URL | `https://apim-n1ai-use-c0e703de6.azure-api.net/anthropic` |
+   | Gateway API key | Your TulaneAI key |
+   | Gateway auth scheme | **x-api-key** (the default, Bearer, does not work with TulaneAI) |
+
+4. In **Model list**, add `claude-haiku-5-5`, or the model in your key's access profile. The app cannot look up TulaneAI's models itself.
+5. Click **Test connection**. If it fails, check the key, the auth scheme, and the model name.
+6. Click **Apply Changes** and restart the app when asked.
+7. On the sign-in screen, choose the option that uses the settings you entered, not the Anthropic sign-in.
+
+These settings apply to the whole app, not only its Code tab. Chats from a personal Claude account are kept separately and will not appear. To return to that account, choose the Anthropic sign-in on the sign-in screen.
+
+If you change your TulaneAI key later, update it here as well as in `claude-tulane`. Menu names can change between app versions. Anthropic's [setup guide](https://claude.com/docs/third-party/claude-desktop/in-app-configuration) has the current ones.
