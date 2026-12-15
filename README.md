@@ -8,7 +8,7 @@ You need a GitHub account ([sign up free](https://github.com/signup)) and the Ne
 
 ## Set up
 
-1. **[Open the workspace setup page](https://codespaces.new/tulane-ai-center/ai-research-bootcamp-codespace)** and sign in to GitHub if asked.
+1. **[Open the workspace setup page](https://codespaces.new/tulane-ai-center/claude-demo)** and sign in to GitHub if asked.
 2. Find the box labeled **ANTHROPIC_API_KEY** near the bottom and paste in your key. GitHub stores it encrypted in your own account. If there is no box, see [Problems](#problems).
 3. Click **Create codespace**. The first start takes a few minutes. When it finishes, you will see a file list on the left and a terminal (a panel for typing commands) at the bottom.
 4. Click in the terminal, type `claude`, and press Enter.
@@ -62,10 +62,10 @@ Claude can make mistakes while sounding confident. Check the code and numbers be
 
 1. Go to [github.com/settings/codespaces](https://github.com/settings/codespaces) and click **New secret**.
 2. Name it `ANTHROPIC_API_KEY` and paste your key as the value.
-3. Under repository access, select `tulane-ai-center/ai-research-bootcamp-codespace`, then save.
+3. Under repository access, select `tulane-ai-center/claude-demo`, then save.
 4. Stop your workspace as described above, and open it again.
 
-**Claude reports an authentication or 401 error.** The key is probably incomplete or mistyped. Update it on the same settings page, then stop and reopen the workspace.
+**Claude reports an authentication or 401 error, or your first request hangs for several minutes.** The key is probably incomplete or mistyped. Update it on the same settings page, then stop and reopen the workspace.
 
 **You answered "No" to using the API key.** Type `/config` inside Claude Code and turn on the setting for using a custom API key.
 
