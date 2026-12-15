@@ -187,6 +187,8 @@ The first time, if it asks whether to use the API key it found, choose **Yes**. 
 
 **6. Follow [Try it](../README.md#try-it)** in the main guide. Type `/exit` when you are done.
 
+To have Claude search PubMed or download World Bank data, see the [MCP guide](../mcp/README.md).
+
 ## Using your own data
 
 Claude can read files in the folder where you start it, and what it reads is sent through the gateway to the AI model. Using the Tulane gateway does not by itself approve a dataset for AI use. Before starting Claude in a folder with research data:

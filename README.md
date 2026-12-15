@@ -51,6 +51,10 @@ Click the new PNG in the file list to see it. If something is unclear, tell Clau
 
 Claude can make mistakes while sounding confident. Check the code and numbers before relying on them.
 
+**Go further**
+
+To have Claude search PubMed or download World Bank data, follow the [MCP guide](mcp/README.md).
+
 ## When you finish
 
 - **Leave Claude:** type `/exit`.

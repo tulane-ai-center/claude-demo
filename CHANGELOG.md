@@ -7,3 +7,4 @@
 - All Claude Code model settings point to Haiku 5.5, because each TulaneAI key covers one model.
 - `local-setup/` guide for running Claude Code on a Mac, Windows, or Linux computer through the NebulaOne gateway, with the key kept in the system's encrypted storage.
 - `tulaneai-keys.md`, steps for creating an API key at tulaneai.tulane.edu. Both setup guides link to it.
+- `mcp/` guide for connecting Claude Code to the PubMed and World Bank MCP servers, with an example for each. Requests to these servers do not pass through the TulaneAI gateway.
