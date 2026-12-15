@@ -9,6 +9,7 @@
 - `tulaneai-keys.md`, steps for creating an API key at tulaneai.tulane.edu. Both setup guides link to it.
 - `mcp/` guide for connecting Claude Code to the PubMed and World Bank MCP servers, with an example for each. Requests to these servers do not pass through the TulaneAI gateway.
 - Setup scripts for Mac and Linux (`local-setup/setup.sh`) and Windows (`local-setup/setup.ps1`). One command checks and stores the key, installs Claude Code and Python, and downloads the tutorial.
+- MCP guide section on where to find other servers and what to check before installing one.
 - README section explaining what `CLAUDE.md` is and how to write one for a research project.
 - README section on changing the API key or model that `claude-tulane` uses on a local computer.
 - README section on connecting the Claude desktop app to TulaneAI through its third-party inference settings. The gateway accepts only the `x-api-key` scheme there, and the model must be entered by hand.

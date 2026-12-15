@@ -95,7 +95,7 @@ If yours are far off, ask Claude whether it used `Population, total` (`SP_POP_TO
 
 When Claude uses a server, its search terms go to the organization running it: Anthropic for this PubMed server and the World Bank for the other. Those requests do not pass through the TulaneAI gateway. Do not include patient details, unpublished findings, or other confidential information in requests that use them.
 
-Other MCP servers exist, and some can read or change your files and accounts. Install only those from organizations you trust.
+To connect Claude to other sources, see [Find more MCP servers](#find-more-mcp-servers).
 
 ## Problems
 
@@ -117,3 +117,21 @@ claude-tulane mcp remove --scope user worldbank
 ```
 
 For anything else, email `tulaneai@tulane.edu`.
+
+## Find more MCP servers
+
+Start with Anthropic's directory. Try the others if it does not have what you need.
+
+| List | Good for |
+|---|---|
+| [Anthropic's connector directory](https://claude.com/marketplace/connectors-plugins) | Servers that Anthropic has reviewed |
+| [GitHub MCP Registry](https://github.com/mcp) | Finding servers along with their source code |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/) | The widest search. Anyone can publish here, so check each server yourself |
+
+Some servers can read or change your files and accounts. Before you install one, check:
+
+- **Who runs it.** Prefer a server run by the organization that owns the data.
+- **How it installs.** Look for a web address, often labeled "remote" or "HTTP." You can install those with the request in [step 1](#1-ask-claude-to-install-them), using the new name and address. Other servers install software on your computer, which takes more setup and more trust.
+- **Whether it needs an account.** Some require a login or a paid plan. If yours needs a login, restart Claude, type `/mcp`, and sign in from there.
+- **What it can do.** A server that only looks things up is safer than one that can send email or change files.
+- **What data you will use with it.** What Claude sends to a server does not go through TulaneAI. Check Tulane's data rules before using one with anything that is not public.
