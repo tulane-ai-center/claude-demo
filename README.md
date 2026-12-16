@@ -1,47 +1,113 @@
-# Claude Code for data analysis
+# Use Claude with TulaneAI
 
-A hands-on exercise from the Tulane AI for Research Bootcamp. You will ask Claude Code questions about a small dataset in plain English, and it will write and run the analysis code. Everything runs in your web browser, so there is nothing to install.
+A hands-on guide from the Tulane AI for Research Bootcamp. You will connect Claude to TulaneAI, then ask it questions about a small dataset in plain English. Claude writes and runs the analysis code.
 
-You need a GitHub account ([sign up free](https://github.com/signup)) and a TulaneAI API key. **[Get your key first](tulaneai-keys.md)**, then come back here.
+**First, [get your TulaneAI API key](tulaneai-keys.md).** Every option below needs one. Never paste it into a conversation with Claude or save it in a project file.
 
-> **Use only the sample data here.** Files in this workspace are stored on GitHub's servers. Do not upload student records, health information, unpublished research data, or anything else that is not already public. We are using GitHub Codespaces during the bootcamp for ease of configuration; for long term use, you'd want to follow the [local-setup](local-setup/README.md).
+Then choose one way to run Claude:
 
-## What's in this repo
-
-| Guide | What it covers |
+| Option | Choose it if |
 |---|---|
-| [Get your TulaneAI API key](tulaneai-keys.md) | Create the key that Claude Code needs. Start here. |
-| [Set up in your browser](#set-up) | Open the ready-made workspace in GitHub Codespaces |
-| [Try it](#try-it) | Analyze a sample dataset with Claude |
-| [Give Claude standing instructions](#give-claude-standing-instructions) | Use a `CLAUDE.md` file to describe your data and preferences |
-| [Connect PubMed and World Bank](mcp/README.md) | Let Claude search biomedical papers and download country data |
-| [Set up on your own computer](local-setup/README.md) | Install Claude Code on Mac, Windows, or Linux for long-term use |
-| [Sample data](sample_data/README.md) | Column descriptions for the made-up faculty survey |
-| [Problems](#problems) | Fixes for common setup errors |
-| [Change your key or model](#change-your-key-or-model-on-your-own-computer) | Switch `claude-tulane` to a new key or a different model on your own computer |
-| [Use the Claude desktop app](#use-the-claude-desktop-app-with-tulaneai) | Connect the Claude app on your computer to TulaneAI |
+| [1. Claude desktop app](#1-use-the-claude-desktop-app) | You are new to this. **Start here.** |
+| [2. Claude command line](#2-use-the-claude-command-line) | You are comfortable typing commands in a terminal, or want to learn |
+| [3. GitHub Codespaces](codespaces.md) (separate guide) | You are not ready to put Claude on your laptop. It runs on a remote server, in your web browser. |
 
-## Set up
+Once Claude is running, go to [Try it](#try-it).
 
-1. **[Open the workspace setup page](https://codespaces.new/tulane-ai-center/claude-demo)** and sign in to GitHub if asked.
-2. Find the box labeled **ANTHROPIC_API_KEY** near the bottom and paste in your key. GitHub stores it encrypted in your own account. If there is no box, see [Problems](#problems).
-3. Click **Create codespace**. The first start takes a few minutes. When it finishes, you will see a file list on the left and a terminal (a panel for typing commands) at the bottom.
-4. Click in the terminal, type `claude-tulane`, and press Enter.
-5. Claude Code asks a few questions the first time:
-   - If it asks for a color theme, press Enter.
-   - If it asks whether you trust this folder, choose **Yes**.
-6. You can confirm that this version of claude is talking to TulaneAI
-   - type `/config` and press Enter
-   - navigate to `Status` at the top
-   - you should see `Anthropic base URL` has a value like `https...azure-api.net/anthropic`
+## 1. Use the Claude desktop app
 
-Never paste your key into a file or into the conversation with Claude.
+### Connect the app to TulaneAI
+
+1. [Download the Claude desktop app](https://claude.com/download), install it, and open it. You do not need to sign in.
+2. In the menu bar (on Windows, the **☰** menu at the top left), choose **Help > Troubleshooting > Enable Developer Mode**.
+3. Choose **Developer > Configure Third-Party Inference…**.
+4. Under **Connection**, enter these settings:
+
+   | Field | Value |
+   |---|---|
+   | Inference provider | **Gateway** |
+   | Credential kind | **Static API key** |
+   | Gateway base URL | `https://apim-n1ai-use-c0e703de6.azure-api.net/anthropic` |
+   | Gateway API key | Your TulaneAI key |
+   | Gateway auth scheme | **x-api-key** (the default, Bearer, does not work with TulaneAI) |
+
+5. In **Model list**, add `claude-haiku-5-5`, or the model in your key's access profile.
+6. Click **Test connection**. If it fails, check the key, the auth scheme, and the model name.
+7. Click **Apply Changes** and restart the app when asked.
+8. On the sign-in screen, choose the option that uses the settings you entered, not the Anthropic sign-in.
+
+Menu names can change between versions. Anthropic's [setup guide](https://claude.com/docs/third-party/claude-desktop/in-app-configuration) has the current ones.
+
+### Chat window or Code window?
+
+The app has two tabs at the top of the sidebar. If you see only icons, **Code** is the one marked **`</>`**. Both use TulaneAI, but they work with your files differently:
+
+| | Chat window (the **Claude** tab) | Code window (the **Code** tab, `</>`) |
+|---|---|---|
+| **Which files Claude sees** | None, until you attach a file or folder | The project folder you choose, including its subfolders |
+| **Where its code runs** | In a sandbox, a virtual computer kept separate from yours | Directly on your computer, with the programs installed there, such as Python or R |
+| **Where results go** | In the conversation, or in a folder you attached | In your project folder, like any other file you save |
+| **Good for** | Questions, drafting, and reading a few documents | Data analysis, and projects with many files or scripts |
+
+**Use the Code window for this tutorial.**
+
+Because the Code window works on your real files, Claude can change or delete them. Keep it in **Manual** mode, which asks before Claude edits a file or runs a command, and work on a copy of anything important. Choosing a folder tells Claude where to work, but it does not lock Claude in: a command you approve can reach files elsewhere on your computer.
+
+In either window, what Claude reads is sent through TulaneAI to the AI model. "Local" describes where the files and code are, not where the model runs.
+
+### Open the tutorial folder
+
+1. [Download this tutorial](https://github.com/tulane-ai-center/claude-demo/archive/refs/heads/main.zip) and unzip it. On Windows, right-click the file and choose **Extract All**.
+2. In the app, click the **Code** tab (`</>`).
+3. In the row under the message box, choose **Local**, then click the project folder control and open the unzipped `claude-demo-main` folder. If Claude asks whether you trust the folder, choose **Yes**.
+4. Set the permission mode to **Manual**.
+5. If you do not already use Python for data analysis, send this request first:
+
+   > Check whether this computer has Python with pandas, scipy, and matplotlib. If anything is missing, explain what you need to install and help me install it.
+
+Now go to [Try it](#try-it).
+
+### Good to know
+
+- **Personal account:** These settings apply to the whole app. Chats from a personal Claude account are kept separately and will not appear. To go back to that account, choose the Anthropic sign-in on the sign-in screen.
+- **New key or model:** Enter it in **Developer > Configure Third-Party Inference…**. If the **Developer** menu is missing, repeat step 2 of the connection steps. Each key works only with the model in its access profile.
+
+## 2. Use the Claude command line
+
+This is the same Claude Code that runs in the desktop app's Code window, but you type in a terminal. One command installs Claude Code and Python, connects them to TulaneAI, and downloads this tutorial.
+
+1. Open a terminal and run the command for your computer. Paste your key when asked.
+
+   **Mac** (press Cmd+Space, type `Terminal`, and press Enter):
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.sh | bash
+   ```
+
+   **Windows** (click Start, type `PowerShell`, and press Enter):
+
+   ```powershell
+   irm https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.ps1 | iex
+   ```
+
+2. When you see **SETUP COMPLETE**, open a new terminal window and run:
+
+   ```
+   cd ~/claude-demo
+   claude-tulane
+   ```
+
+Always start it with `claude-tulane`. Plain `claude` uses a personal Claude account instead of TulaneAI.
+
+Claude works in the folder where you start it, with the same access to your files as the desktop app's Code window.
+
+The [command line guide](local-setup/README.md) covers Linux, changing your key or model, fixing problems, and removing it.
 
 ## Try it
 
 `sample_data/faculty_research_survey.csv` has made-up survey answers from 60 imaginary faculty members. Its columns are described in [sample_data/README.md](sample_data/README.md).
 
-Type these requests one at a time. Claude asks permission before it runs code or changes a file. Read what it plans to do, then approve it.
+Start Claude in this folder using any of the three options above, then type these requests one at a time. Claude asks permission before it runs code or changes a file. Read what it plans to do, then approve it.
 
 **Look at the data**
 
@@ -55,7 +121,7 @@ Type these requests one at a time. Claude asks permission before it runs code or
 
 > Make a bar chart comparing average satisfaction_score for AI tool users and non-users, with error bars. Save it as a PNG.
 
-Click the new PNG in the file list to see it. If something is unclear, tell Claude what to change.
+Open the new PNG from the project folder to see it. If something is unclear, tell Claude what to change.
 
 **Test a question**
 
@@ -69,7 +135,7 @@ Claude can make mistakes while sounding confident. Check the code and numbers be
 
 **Go further**
 
-To have Claude search PubMed or download World Bank data, follow the [MCP guide](mcp/README.md).
+To have Claude search PubMed or download World Bank data, follow the [MCP guide](mcp/README.md). Its steps use `claude-tulane`, so they are for options 2 and 3.
 
 ## Give Claude standing instructions
 
@@ -85,97 +151,14 @@ Claude can write the first draft. In your project folder, ask:
 
 > Help me write a CLAUDE.md for this project. Ask me about my data, my research question, and how I want you to work, one question at a time. Then save the file.
 
-Read the draft and correct it. To use it, type `/exit` and start Claude again. Keep it short, and leave out passwords, API keys, and confidential details, because its contents are sent to the AI model each time.
+Read the draft and correct it. To use it, start a new session in the same folder. Keep it short, and leave out passwords, API keys, and confidential details, because its contents are sent to the AI model each time.
 
 Claude usually follows these instructions but can miss one, so still check its work.
 
-## When you finish
+## Use your own data
 
-- **Leave Claude:** type `/exit`.
-- **Keep a file:** right-click it in the file list and choose **Download**.
-- **Stop the workspace:** go to [github.com/codespaces](https://github.com/codespaces), click **...** next to it, and choose **Stop codespace**. GitHub gives personal accounts a monthly allowance of free hours, and a stopped workspace does not use them.
-- **Come back later:** open it from that same page. GitHub eventually deletes workspaces that go unused, so download anything you want to keep.
+Using TulaneAI does not by itself approve a dataset for AI use. Before opening your own files with option 1 or 2, read [Using your own data](local-setup/README.md#using-your-own-data). Do not put your own research data in Codespaces.
 
-## Problems
+## Get help
 
-**There was no box for the key, or Claude asks you to log in.** Do not log in with a personal Claude account. Instead:
-
-1. Go to [github.com/settings/codespaces](https://github.com/settings/codespaces) and click **New secret**.
-2. Name it `ANTHROPIC_API_KEY` and paste your key as the value.
-3. Under repository access, select `tulane-ai-center/claude-demo`, then save.
-4. Stop your workspace as described above, and open it again.
-
-**Claude reports an authentication or 401 error, or your first request hangs for several minutes.** The key is probably incomplete or mistyped, or its access profile is not `claude-haiku-5-5` (see [Get your key](tulaneai-keys.md)). Update it on the same settings page, then stop and reopen the workspace.
-
-**Claude asks whether to use the API key it found, or says "Not logged in."** Use the up arrow to choose **Yes**, because "No" is selected first. If you already answered "No," type `/exit` and start it again with `claude-tulane`, which approves your key for you.
-
-**`claude-tulane` is "not found."** Setup may still be running. Wait a minute, open a new terminal from the menu (**Terminal > New Terminal**), and try again. If you created your workspace before this command was added, type `claude` instead. In this workspace, both use TulaneAI.
-
-For anything else, ask a bootcamp instructor or email `aicenter@tulane.edu`.
-
-## Change your key or model on your own computer
-
-These steps are for `claude-tulane` installed with the [local setup guide](local-setup/README.md), not for GitHub Codespaces.
-
-**To change the TulaneAI API key.** Run the setup command again. Answer `n` when it offers the saved key, then paste the new one.
-
-Mac or Linux:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.sh | bash
-```
-
-Windows PowerShell:
-
-```powershell
-irm https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.ps1 | iex
-```
-
-**To change the model.** Each TulaneAI key works only with the model in its access profile, so a new model needs a new key.
-
-1. [Create another key](tulaneai-keys.md), choosing the access profile for the model you want.
-2. Run the command for your computer. Replace `NEW-MODEL-NAME` with the model name exactly as the access profile shows it, such as `claude-haiku-5-5`.
-
-   Mac or Linux:
-
-   ```bash
-   curl -fsSL https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.sh | sed 's/claude-haiku-5-5/NEW-MODEL-NAME/g' | bash
-   ```
-
-   Windows PowerShell:
-
-   ```powershell
-   (irm https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.ps1).Replace("claude-haiku-5-5", "NEW-MODEL-NAME") | iex
-   ```
-
-3. Answer `n` when it offers the saved key, then paste the new one. Setup tests the key with the new model before saving it.
-4. If `claude-tulane` is open, type `/exit` and start it again.
-
-To check the change, type `/status` in `claude-tulane`. It shows the model and the TulaneAI address. Do not switch with `/model`, because that keeps the old key.
-
-Setup saves one key at a time. Keep your other keys in a password manager so you can switch back. To return to Haiku, use the first command in this section with your Haiku key.
-
-## Use the Claude desktop app with TulaneAI
-
-The Claude desktop app can also use your TulaneAI key. Its settings are separate from `claude-tulane`, so you can use either one or both. You need the [Claude desktop app](https://claude.com/download) and a [TulaneAI key](tulaneai-keys.md).
-
-1. Open the app. You do not need to sign in. In the menu bar (on Windows, the **☰** menu at the top left), choose **Help > Troubleshooting > Enable Developer Mode**.
-2. Choose **Developer > Configure Third-Party Inference…**.
-3. Under **Connection**, enter these settings:
-
-   | Field | Value |
-   |---|---|
-   | Inference provider | **Gateway** |
-   | Credential kind | **Static API key** |
-   | Gateway base URL | `https://apim-n1ai-use-c0e703de6.azure-api.net/anthropic` |
-   | Gateway API key | Your TulaneAI key |
-   | Gateway auth scheme | **x-api-key** (the default, Bearer, does not work with TulaneAI) |
-
-4. In **Model list**, add `claude-haiku-5-5`, or the model in your key's access profile. The app cannot look up TulaneAI's models itself.
-5. Click **Test connection**. If it fails, check the key, the auth scheme, and the model name.
-6. Click **Apply Changes** and restart the app when asked.
-7. On the sign-in screen, choose the option that uses the settings you entered, not the Anthropic sign-in.
-
-These settings apply to the whole app, not only its Code tab. Chats from a personal Claude account are kept separately and will not appear. To return to that account, choose the Anthropic sign-in on the sign-in screen.
-
-If you change your TulaneAI key later, update it here as well as in `claude-tulane`. Menu names can change between app versions. Anthropic's [setup guide](https://claude.com/docs/third-party/claude-desktop/in-app-configuration) has the current ones.
+Ask a bootcamp instructor or email `aicenter@tulane.edu`. Include the error message, but never your key.

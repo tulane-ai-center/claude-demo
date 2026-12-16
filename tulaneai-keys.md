@@ -1,6 +1,6 @@
 # Get your TulaneAI API key
 
-An API key is a long password that lets Claude Code use AI models through your TulaneAI account. You need one for both the [browser version](README.md) and the [local setup](local-setup/README.md).
+An API key is a long password that lets Claude use AI models through your TulaneAI account. You need one for every option in the [main guide](README.md).
 
 1. Go to [tulaneai.tulane.edu](https://tulaneai.tulane.edu) and log in.
 2. Click your name in the lower-left panel.
@@ -26,5 +26,6 @@ Anyone who has your key can use AI models through your account. Do not email it,
 
 ## Next step
 
-- [Use Claude Code in your browser](README.md#set-up), with nothing to install
-- [Install Claude Code on your computer](local-setup/README.md)
+- [Use the Claude desktop app](README.md#1-use-the-claude-desktop-app) (start here if you are new)
+- [Use the Claude command line](README.md#2-use-the-claude-command-line)
+- [Use GitHub Codespaces](codespaces.md), with nothing to install

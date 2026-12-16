@@ -7,7 +7,7 @@ An **MCP server** gives Claude a way to look things up in an outside source. Thi
 | PubMed | Search biomedical literature and read abstracts |
 | World Bank | Find and download country data, such as population and GDP |
 
-Both are free and need no account or extra key. The steps are the same in the browser workspace and on your own computer. Set up Claude Code first, using the [browser guide](../README.md) or the [local guide](../local-setup/README.md).
+Both are free and need no account or extra key. These steps use `claude-tulane`, so set up the [command line](../local-setup/README.md) or [Codespaces](../codespaces.md) first.
 
 ## 1. Ask Claude to install them
 

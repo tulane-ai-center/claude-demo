@@ -1,6 +1,6 @@
-# Set up Claude Code on your own computer
+# Use the Claude command line with TulaneAI
 
-One command installs everything and connects it to TulaneAI. You then start Claude by typing `claude-tulane`. To try Claude without installing anything, use the [browser version](../README.md).
+One command installs everything and connects it to TulaneAI. You then start Claude by typing `claude-tulane`. If you would rather not use a terminal, use the [desktop app](../README.md#1-use-the-claude-desktop-app). To try Claude without installing anything, use [Codespaces](../codespaces.md).
 
 ## 1. Get your key
 
@@ -50,13 +50,13 @@ Now follow [Try it](../README.md#try-it) in the main guide. To have Claude searc
 | `claude-tulane` | TulaneAI, with your Tulane key |
 | `claude` | Your personal Claude account, if you have one |
 
-Use `claude-tulane` for Tulane work. Setup does not change how plain `claude` works. Buttons in the VS Code extension and the Claude desktop app do not use `claude-tulane`, so start it from a terminal.
+Use `claude-tulane` for Tulane work. Setup does not change how plain `claude` works. Buttons in the VS Code extension do not use `claude-tulane`, so start it from a terminal. The Claude desktop app has [its own TulaneAI settings](../README.md#1-use-the-claude-desktop-app).
 
-The browser workspace is different: both commands use TulaneAI there.
+Codespaces is different: both commands use TulaneAI there.
 
 ## Using your own data
 
-In the terminal, go to the folder with your files (`cd`, a space, then drag the folder onto the window) and run `claude-tulane`. Claude can read the files there, and what it reads is sent through TulaneAI to the AI model.
+This section applies to both the command line and the desktop app. Claude can read the files in the folder you open, and what it reads is sent through TulaneAI to the AI model.
 
 Using TulaneAI does not by itself approve a dataset for AI use. Before you start:
 
@@ -66,11 +66,56 @@ Using TulaneAI does not by itself approve a dataset for AI use. Before you start
 
 If you are unsure, ask the AI Center first.
 
+To open the folder:
+
+- **Command line:** type `cd` and a space, drag the folder onto the terminal window, and press Enter. Then run `claude-tulane`.
+- **Desktop app:** open the **Code** tab (`</>`), choose **Local**, and select the folder.
+
 Then describe your data and preferences in a [CLAUDE.md file](../README.md#give-claude-standing-instructions), which Claude reads each time you start it in that folder.
 
-## Problems
+## Change your key or model
 
-**Change your key.** Run the setup command again and answer `n` when it offers the saved key.
+These steps are for `claude-tulane` on your own computer. The desktop app and Codespaces store the key separately, so update it there too if you use them.
+
+**To change the TulaneAI API key.** Run the setup command again. Answer `n` when it offers the saved key, then paste the new one.
+
+Mac or Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.sh | bash
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.ps1 | iex
+```
+
+**To change the model.** Each TulaneAI key works only with the model in its access profile, so a new model needs a new key.
+
+1. [Create another key](../tulaneai-keys.md), choosing the access profile for the model you want.
+2. Run the command for your computer. Replace `NEW-MODEL-NAME` with the model name exactly as the access profile shows it, such as `claude-haiku-5-5`.
+
+   Mac or Linux:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.sh | sed 's/claude-haiku-5-5/NEW-MODEL-NAME/g' | bash
+   ```
+
+   Windows PowerShell:
+
+   ```powershell
+   (irm https://raw.githubusercontent.com/tulane-ai-center/claude-demo/main/local-setup/setup.ps1).Replace("claude-haiku-5-5", "NEW-MODEL-NAME") | iex
+   ```
+
+3. Answer `n` when it offers the saved key, then paste the new one. Setup tests the key with the new model before saving it.
+4. If `claude-tulane` is open, type `/exit` and start it again.
+
+To check the change, type `/status` in `claude-tulane`. It shows the model and the TulaneAI address. Do not switch with `/model`, because that keeps the old key.
+
+Setup saves one key at a time. Keep your other keys in a password manager so you can switch back. To return to Haiku, use the first command in this section with your Haiku key.
+
+## Problems
 
 **Setup says your key was not accepted.** Copy the key again. Make sure its access profile is `claude-haiku-5-5`.
 
