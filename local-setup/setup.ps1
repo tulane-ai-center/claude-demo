@@ -216,7 +216,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%USERPROFILE%\.claude-t
         Say "Testing claude-tulane"
         $ErrorActionPreference = "Continue"
         & (Join-Path $BinDir "claude-tulane.cmd") -p "Reply with one short greeting." | Out-Host
-        if ($LASTEXITCODE -ne 0) { throw "claude-tulane is installed, but the test failed. Send the message above to tulaneai@tulane.edu." }
+        if ($LASTEXITCODE -ne 0) { throw "claude-tulane is installed, but the test failed. Send the message above to aicenter@tulane.edu." }
         Write-Host "`nSETUP COMPLETE. To start, run:`n`n    cd ~\claude-demo`n    claude-tulane`n" -ForegroundColor Green
     } catch {
         Write-Host "`nSETUP STOPPED: $($_.Exception.Message)" -ForegroundColor Red

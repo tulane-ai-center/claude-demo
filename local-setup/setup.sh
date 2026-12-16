@@ -220,7 +220,7 @@ main() {
   if "$BIN_DIR/claude-tulane" -p "Reply with one short greeting." </dev/null; then
     printf '\nSETUP COMPLETE. Open a new terminal window, then run:\n\n    cd ~/claude-demo\n    claude-tulane\n\n'
   else
-    die "claude-tulane is installed, but the test failed. Send the message above to tulaneai@tulane.edu."
+    die "claude-tulane is installed, but the test failed. Send the message above to aicenter@tulane.edu."
   fi
 }
 

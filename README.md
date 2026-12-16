@@ -111,7 +111,7 @@ Claude usually follows these instructions but can miss one, so still check its w
 
 **`claude-tulane` is "not found."** Setup may still be running. Wait a minute, open a new terminal from the menu (**Terminal > New Terminal**), and try again. If you created your workspace before this command was added, type `claude` instead. In this workspace, both use TulaneAI.
 
-For anything else, ask a bootcamp instructor or email `tulaneai@tulane.edu`.
+For anything else, ask a bootcamp instructor or email `aicenter@tulane.edu`.
 
 ## Change your key or model on your own computer
 

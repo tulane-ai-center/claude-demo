@@ -80,7 +80,7 @@ Then describe your data and preferences in a [CLAUDE.md file](../README.md#give-
 
 **Windows blocks the setup command.** Your computer may have rules set by Tulane IT. Contact the AI Center.
 
-For anything else, email `tulaneai@tulane.edu`. Include the error message, but never your key.
+For anything else, email `aicenter@tulane.edu`. Include the error message, but never your key.
 
 ## What setup does
 
