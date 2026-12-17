@@ -67,10 +67,20 @@ In either window, what Claude reads is sent through TulaneAI to the AI model. "L
 
 Now go to [Try it](#try-it).
 
-### Good to know
+### Switch between TulaneAI and a personal Claude account
 
-- **Personal account:** These settings apply to the whole app. Chats from a personal Claude account are kept separately and will not appear. To go back to that account, choose the Anthropic sign-in on the sign-in screen.
-- **New key or model:** Enter it in **Developer > Configure Third-Party Inference…**. If the **Developer** menu is missing, repeat step 2 of the connection steps. Each key works only with the model in its access profile.
+If you also have your own Claude account, sign out of the app, then choose how to sign back in:
+
+- **TulaneAI:** choose the option that uses your gateway settings.
+- **Your Claude account:** choose the Anthropic sign-in and log in as usual.
+
+The choice applies to the whole app, both the chat and Code windows. Each account keeps its own history, so your personal chats do not appear while you are using TulaneAI. They come back when you switch.
+
+**Developer > Configure Third-Party Inference…** shows your saved TulaneAI settings even while you are using your personal account. That is normal. You do not need to change or delete them to switch.
+
+### Change your key or model
+
+Enter the new key or model in **Developer > Configure Third-Party Inference…**, then click **Apply Changes**. If the **Developer** menu is missing, choose **Help > Troubleshooting > Enable Developer Mode** again. Each key works only with the model in its access profile.
 
 ## 2. Use the Claude command line
 

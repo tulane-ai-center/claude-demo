@@ -17,6 +17,7 @@
 ### Changed
 - The README now presents three ways to run Claude, in this order: the desktop app, the command line, and Codespaces. Codespaces came first before, but it was more setup than most participants needed. Its details moved to `codespaces.md`, and the steps for changing a key or model moved to `local-setup/README.md`.
 - The README explains how the desktop app's chat and Code windows differ in their access to local files.
+- The README explains how to switch the desktop app between TulaneAI and a personal Claude account by signing out and back in.
 - The MCP guide now has participants ask Claude to install the PubMed and World Bank servers. The typed commands remain as a backup.
 - The local command is now `claude-tulane` instead of `claude-nebula`. It is a standalone program rather than a shell function, and plain `claude` is left unchanged.
 - `claude-tulane` also works in Codespaces, where it runs the already configured `claude`. The guides now use one command everywhere. Existing codespaces need a rebuild to get it.
